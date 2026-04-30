@@ -1,0 +1,70 @@
+{% extends 'ADMIN/commen.html' %}
+{% load static %}
+{% for m in messages %}
+<script>alert("{{ m }}");</script>
+{% endfor %}
+{% block content %}
+
+<section class="contact_section layout_padding">
+  <div class="container">
+
+    <div class="heading_container">
+      <h2>Edit Recipient</h2>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+
+        {% if messages %}
+          {% for msg in messages %}
+            <p style="color: green; text-align: center; font-weight: bold;">{{ msg }}</p>
+          {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="p-4 shadow" style="background:white; border-radius:10px;">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" value="{{ recipient.name }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ recipient.email }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" name="phone" class="form-control" value="{{ recipient.phone }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Blood Group</label>
+            <input type="text" name="blood_group" class="form-control" value="{{ recipient.blood_group }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Age</label>
+            <input type="number" name="age" class="form-control" value="{{ recipient.age }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Address</label>
+            <textarea name="address" class="form-control" rows="3" required>{{ recipient.address }}</textarea>
+          </div>
+
+          <div class="text-center">
+            <button class="btn btn-primary">Update</button>
+            <a href="/view_recipients" class="btn btn-secondary">Back</a>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

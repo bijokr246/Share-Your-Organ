@@ -1,0 +1,63 @@
+{% extends 'commen.html' %}
+{% load static %}
+
+{% block content %}
+<section class="contact_section layout_padding">
+  <div class="container">
+
+    <div class="heading_container">
+      <h2>Doctor Registration</h2>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="form_container contact-form">
+
+          {% if messages %}
+            {% for msg in messages %}
+              <p style="color:red; text-align:center;">{{ msg }}</p>
+            {% endfor %}
+          {% endif %}
+
+          <form action="" method="POST">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="mb-3">
+              <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+              <input type="text" name="phone" class="form-control" placeholder="Phone Number" required>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3">
+              <textarea name="address" class="form-control message-box" rows="3" placeholder="Hospital / Work Address" required></textarea>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <input type="password" name="password" class="form-control" placeholder="Password" required>
+            </div>
+
+            <!-- Submit -->
+            <div class="btn_box mt-3">
+              <button type="submit">Register</button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

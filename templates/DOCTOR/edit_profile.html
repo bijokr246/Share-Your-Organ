@@ -1,0 +1,66 @@
+{% extends 'DOCTOR/commen.html' %}
+{% load static %}
+{% for m in messages %}
+<script>alert("{{ m }}");</script>
+{% endfor %}
+{% block content %}
+
+<section class="contact_section layout_padding">
+  <div class="container">
+
+    <div class="heading_container mb-4">
+      <h2>Edit Profile</h2>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+
+        <div class="form_container contact-form shadow p-4" style="background:white; border-radius:10px;">
+
+          {% if messages %}
+            {% for msg in messages %}
+              <p style="color:green; text-align:center;">{{ msg }}</p>
+            {% endfor %}
+          {% endif %}
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" name="name" class="form-control"
+                     value="{{ doctor.name }}" required>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+              <label class="form-label">Phone Number</label>
+              <input type="text" name="phone" class="form-control"
+                     value="{{ doctor.phone }}" required>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3">
+              <label class="form-label">Address</label>
+              <textarea name="address" class="form-control" rows="3"
+                        required>{{ doctor.address }}</textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center mt-3">
+              <button type="submit" class="btn btn-primary px-4">Update Profile</button>
+              <a href="/doctor_profile" class="btn btn-secondary px-4">Cancel</a>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
